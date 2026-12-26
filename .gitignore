@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+web/node_modules/
+web/dist/
+.vite/
+
+# Android local / build / signing
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.jks
+signing*.properties
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log

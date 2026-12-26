@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="Фото появится позже">
+  <rect width="300" height="400" fill="#E9EEF7"/>
+  <circle cx="150" cy="150" r="58" fill="#C9D3E6"/>
+  <path d="M46 400c0-70 46-130 104-130s104 60 104 130z" fill="#C9D3E6"/>
+</svg>

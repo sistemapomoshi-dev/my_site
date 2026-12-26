@@ -1,0 +1,160 @@
+# Админка сайта (Decap CMS). Изменения сохраняются коммитом в репозиторий,
+# после чего хостинг автоматически пересобирает сайт.
+# TODO: указать репозиторий и настроить авторизацию (GitHub OAuth или Netlify Identity / git-gateway).
+backend:
+  name: github
+  repo: OWNER/REPO
+  branch: main
+
+locale: ru
+media_folder: public/img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: settings
+    label: Настройки сайта
+    files:
+      - name: site
+        label: Контакты и компания
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Название компании }
+          - { name: tagline, label: Слоган }
+          - { name: city, label: Город }
+          - { name: phone, label: Телефон (как показывать) }
+          - { name: phoneRaw, label: "Телефон для звонка (+7XXXXXXXXXX)" }
+          - { name: email, label: E-mail }
+          - { name: address, label: Адрес }
+          - { name: hours, label: Режим работы, widget: object, fields: [
+              { name: text, label: Текст },
+              { name: from, label: "С (час)", widget: number },
+              { name: to, label: "До (час)", widget: number } ] }
+          - { name: yearsOnMarket, label: Лет на рынке, widget: number }
+          - { name: ordersDone, label: Выполнено заказов, widget: number }
+          - { name: happyClients, label: Довольных клиентов, widget: number }
+          - { name: messengers, label: Мессенджеры, widget: object, fields: [
+              { name: whatsapp, label: WhatsApp },
+              { name: telegram, label: Telegram },
+              { name: vk, label: VK },
+              { name: max, label: MAX } ] }
+          - { name: yandexOrgId, label: "ID организации в Яндекс Картах (для виджета отзывов)", required: false }
+          - { name: yandexMapsUrl, label: Ссылка на Яндекс Карты }
+          - { name: twoGisUrl, label: Ссылка на 2ГИС }
+          - { name: yandexMapsKey, label: "API-ключ Яндекс Карт (статичная карта в контактах)", required: false }
+          - { name: rating, label: Рейтинг, widget: object, fields: [
+              { name: value, label: Оценка, widget: number, value_type: float },
+              { name: count, label: Кол-во отзывов, widget: number } ] }
+          - name: numbers
+            label: "Тёмный блок «Цифры» (только реальные значения)"
+            widget: list
+            fields: [{ name: value, label: Цифра }, { name: label, label: Подпись }]
+          - { name: metrikaId, label: Номер счётчика Яндекс Метрики, required: false }
+      - name: promo
+        label: Акция
+        file: src/data/promo.json
+        fields:
+          - { name: enabled, label: Показывать акцию, widget: boolean }
+          - { name: discountPercent, label: "Скидка, %", widget: number }
+          - { name: text, label: Текст плашки (hero) }
+          - { name: topbarText, label: Текст в верхней полосе }
+          - { name: note, label: Пояснение }
+      - name: prices
+        label: Цены
+        file: src/data/prices.json
+        fields:
+          - { name: minOrder, label: "Минимальный заказ, ₽", widget: number }
+          - { name: rangeSpread, label: "Разброс цены в калькуляторе (1.25 = +25%)", widget: number, value_type: float }
+          - name: items
+            label: Позиции
+            widget: list
+            fields:
+              - { name: id, label: "ID (латиницей, не менять)" }
+              - { name: title, label: Название }
+              - { name: icon, label: Иконка }
+              - { name: unit, label: Единица }
+              - { name: variants, label: Варианты, widget: list, fields: [
+                  { name: label, label: Вариант },
+                  { name: price, label: "Цена от, ₽", widget: number } ] }
+              - { name: qtyLabel, label: Подпись количества }
+              - { name: qtyDefault, label: Количество по умолчанию, widget: number }
+              - { name: qtyMax, label: Максимум, widget: number }
+              - { name: fabric, label: Спрашивать тип ткани, widget: boolean }
+          - name: fabrics
+            label: Типы ткани
+            widget: list
+            fields: [{ name: label, label: Название }, { name: hint, label: Подсказка }, { name: k, label: Коэффициент, widget: number, value_type: float }]
+          - name: problems
+            label: Проблемы (надбавки)
+            widget: list
+            fields: [{ name: label, label: Название }, { name: k, label: "Надбавка (0.1 = +10%)", widget: number, value_type: float }]
+          - { name: factors, label: От чего зависит цена, widget: list, field: { name: f, label: Пункт } }
+      - name: faq
+        label: Вопросы и ответы
+        file: src/data/faq.json
+        fields:
+          - name: items
+            label: Вопросы
+            widget: list
+            fields: [{ name: q, label: Вопрос }, { name: a, label: Ответ, widget: text }]
+      - name: cases
+        label: Наши работы (до/после)
+        file: src/data/cases.json
+        fields:
+          - name: items
+            label: Работы
+            widget: list
+            fields:
+              - { name: title, label: Название }
+              - { name: problem, label: "Тип загрязнения", required: false }
+              - { name: task, label: Задача, widget: text }
+              - { name: solution, label: Решение, widget: text }
+              - { name: price, label: "Стоимость, ₽", widget: number }
+              - { name: time, label: Время работы }
+              - { name: before, label: Фото ДО, widget: image }
+              - { name: after, label: Фото ПОСЛЕ, widget: image }
+              - { name: galleryPhoto, label: "Отдельное фото для галереи (по умолчанию — фото ПОСЛЕ)", widget: image, required: false }
+              - name: category
+                label: Категория для галереи
+                widget: select
+                required: false
+                options:
+                  - { label: Диваны, value: sofa }
+                  - { label: Кресла, value: armchair }
+                  - { label: Матрасы, value: mattress }
+                  - { label: Ковры, value: carpet }
+                  - { label: Стулья, value: chair }
+              - { name: example, label: "Демонстрация (видна только в локальном предпросмотре)", widget: boolean, default: false, required: false }
+      - name: reviews
+        label: Отзывы (если нет виджета Яндекса)
+        file: src/data/reviews.json
+        fields:
+          - name: items
+            label: Отзывы — только реальные!
+            widget: list
+            fields:
+              - { name: name, label: Имя, required: false }
+              - { name: date, label: Дата }
+              - { name: rating, label: Оценка, widget: number, min: 1, max: 5 }
+              - { name: text, label: Текст, widget: text }
+              - { name: source, label: "Источник (Яндекс, 2ГИС, Авито)", required: false }
+
+  - name: services
+    label: Услуги (страницы)
+    folder: src/content/services
+    create: true
+    extension: md
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Название }
+      - { name: short, label: Краткое описание }
+      - { name: priceFrom, label: "Цена от, ₽", widget: number }
+      - { name: unit, label: Единица, default: шт }
+      - { name: duration, label: Время работы }
+      - { name: icon, label: "Иконка (sofa, armchair, bed, chair, carpet)" }
+      - { name: image, label: "Фото для карточки и шапки страницы", widget: image, required: false }
+      - { name: imageAlt, label: "Описание фото (alt)", required: false }
+      - { name: quizItem, label: "Позиция калькулятора (sofa, armchair, mattress, chair, carpet)" }
+      - { name: order, label: Порядок, widget: number }
+      - { name: seoTitle, label: SEO-заголовок }
+      - { name: seoDescription, label: SEO-описание, widget: text }
+      - { name: body, label: Текст страницы, widget: markdown }

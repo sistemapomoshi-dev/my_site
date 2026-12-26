@@ -1,0 +1,39 @@
+:root {
+  /* Palette: Concept 1 — «Инженерная тетрадь» (Editorial Paper) */
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-muted: #EFECE5;
+  --border: #E2DDD3;
+  --border-strong: #C9C2B5;
+
+  --ink: #17191C;
+  --ink-muted: #555B63;
+  --ink-inverse: #FFFFFF;
+
+  --accent: #B84A27;
+  --accent-hover: #9E3C1D;
+  --accent-text: #9E3C1D;
+  --accent-soft: #F4E6DF;
+
+  --status-ok: #2B6E4F;
+  --status-ok-bg: #E5F0EA;
+
+  /* Typography (self-hosted via @fontsource) */
+  --font-sans: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & elevation */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(23, 25, 28, 0.04), 0 4px 14px rgba(23, 25, 28, 0.05);
+  --shadow-md: 0 10px 30px rgba(23, 25, 28, 0.1);
+  --shadow-lg: 0 24px 60px rgba(23, 25, 28, 0.24);
+
+  /* Layout & motion */
+  --container: 1080px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 160ms;
+  --t-mid: 240ms;
+}

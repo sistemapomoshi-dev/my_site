@@ -1,0 +1,24 @@
+{
+  "name": "Андрей Бушихин",
+  "lastName": "Бушихин",
+  "firstName": "Андрей",
+  "shortName": "Андрей",
+  "monogram": "АБ",
+  "city": "Ярославль",
+  "country": "Россия",
+  "timezone": "МСК",
+  "hourlyRate": "2 000 ₽/час",
+  "role": "Делаю сайты, ботов, приложения и ИИ-инструменты для бизнеса",
+  "summary": "Чтобы снимали рутину, быстро работали и оставались полностью у вас — код, доступы и домены.",
+  "teamNote": "Веду задачу сам; на крупные проекты подключаю проверенных партнёров — дизайнера, SEO-специалиста и техлида.",
+  "defaultBaseUrl": "https://sistemapomoshi-dev.github.io/my_site",
+  "utmEnabled": true,
+  "utmParam": "from=qr",
+  "contacts": {
+    "telegram": "",
+    "max": "",
+    "email": "",
+    "profi": "",
+    "github": ""
+  }
+}

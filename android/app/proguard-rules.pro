@@ -1,0 +1,3 @@
+-keep class com.google.zxing.** { *; }
+-keepattributes *Annotation*, Signature
+-keepclassmembers class ru.bushikhin.qrcard.data.** { *; }
